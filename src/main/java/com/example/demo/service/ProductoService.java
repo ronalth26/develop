@@ -4,6 +4,7 @@ import com.example.demo.repository.Producto;
 import com.example.demo.repository.ProductoRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -17,6 +18,7 @@ public class ProductoService {
 
     // Obtener todos los productos
     public List<Producto> getAllProductos() {
+        Producto oneProducto = new Producto();//
         return productoRepository.findAll();
     }
 
@@ -60,5 +62,36 @@ public class ProductoService {
     // Obtener productos cuyo nombre empieza con cierta letra
     public List<Producto> getProductosNombreLetra(String letra) {
         return productoRepository.findByNombreStartingWithIgnoreCase(letra);
+
+
+    }
+
+    /*este es de pacientes que tiene que estar en reto 1
+    public void deleteOnePatient(Long id{
+    this.patientRepository.buscarPorNombre(nombre);
+    log.info("Total lista()",lstPatents.stream().count())
+
+    return lstPatents
+    }
+     */
+/*
+    public void eliminarProducto(Long id) {
+        List<Producto> lstProduct = new ArrayList<Producto>();
+
+        this.productoRepository.buscarPorNombre(id);
+        log.info("Total en lista {}", lstProduct.stream().count());
+
+        return lstProduct;
+    }
+
+   public String getOneProduct(Long id) {
+
+        Producto producto = this.productoRepository.findAllById(id);
+
+        String nombre = producto.get().getFull;
+    }*/
+    public List<Producto> getAllProductoCustomv1(String nombre, double precio){
+        return productoRepository.findByPrecioGreaterThan(precio);
+
     }
 }

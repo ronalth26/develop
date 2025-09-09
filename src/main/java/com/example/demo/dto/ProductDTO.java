@@ -1,31 +1,34 @@
 package com.example.demo.dto;
 
-public class ProductMapper {
+public class ProductDTO {
 
-    @Override
-    protected void finalize() throws Throwable {
-        super.finalize();
+    private String nombre;
+    private String producto;
+
+    private double precio;
+
+
+    public String getNombre() {
+        return nombre;
     }
 
-    @Override
-    public String toString() {
-        return super.toString();
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
-    @Override
-    protected Object clone() throws CloneNotSupportedException {
-        return super.clone();
+    public String getProducto() {
+        return producto;
     }
 
-    @Override
-    public boolean equals(Object obj) {
-        return super.equals(obj);
+    public void setProducto(String producto) {
+        this.producto = producto;
     }
 
-    @Override
-    public int hashCode() {
-        return super.hashCode();
+    public double getPrecio() {
+        return precio;
     }
 
-
+    public void setPrecio(double precio) {
+        this.precio = precio;
+    }
 }

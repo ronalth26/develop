@@ -21,4 +21,13 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
     List<Producto> findByPrecioGreaterThanAndNombreStartingWithIgnoreCase(double precio, String letra);
 
 
+   /*ESTO ES DE "'patent'" QUE TIENE QUE ESTAR EN "'reto1'"(no es obligatorio en proyecto paciente)
+       @Query("SELECT p FROM Product p WHERE LOWER(p.fullName) LIKE LOWER(CONCAT(:nombre,'%'))")
+    List<Patient> buscarPorNombre(@Param("nombre") String nombre);
+
+    */
+   @Query("SELECT p FROM Producto p WHERE LOWER(p.nombre) LIKE LOWER(CONCAT(:nombre,'%'))")
+    List<Producto> buscarPorNombre(@Param("nombre") String nombre);
+
+
 }

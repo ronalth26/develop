@@ -1,9 +1,11 @@
 package com.example.demo.controller;
 
+import com.example.demo.exception.BadRequestException;
 import com.example.demo.repository.Producto;
 import com.example.demo.service.ProductoService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,6 +19,7 @@ public class ProductoController {
     public ProductoController(ProductoService productoService) {
         this.productoService = productoService;
     }
+
     Logger log = LoggerFactory.getLogger(ProductoService.class);
 
     // Obtener todos los productos
@@ -33,12 +36,7 @@ public class ProductoController {
         return productoService.getProductoById(id);
     }
 
-    // Crear un producto
-    @PostMapping
-    public Producto crearProducto(@RequestBody Producto producto) {
-        log.info("crear producto: {}", producto);
-        return productoService.guardarProducto(producto);
-    }
+
 
     // Actualizar un producto
     @PutMapping("/{id}")
@@ -69,6 +67,45 @@ public class ProductoController {
         return productoService.getProductosNombreLetra(letra);
     }
 
+  /*  @GetMapping("/testv1/{nombre}")
 
+    public List<Producto> getOneProducto(@PathVariable("nombre")Long nombre)
+    {
+        if (nombre>0){
+            return productoService.getAllNombreProducto(nombre);
+        }
+        return null;
+    }*/
+    @GetMapping("/testv1/{nombre}/{edad}")
 
+    public List<Producto> getOneProductov1(@PathVariable("nombre")String nombre, @PathVariable("id") double precio)
+    {
+        if (precio>0){
+            return productoService.getAllProductoCustomv1(nombre, precio);
+        }
+        return null;
+    }
+
+    @PostMapping("/post2")
+    public Producto create(@RequestBody Producto producto){
+        return this.productoService.guardarProducto(producto);
+    }
+
+    // Crear un producto
+    @PostMapping
+    public Producto crearProducto(@RequestBody Producto producto) {
+        log.info("crear producto: {}", producto);
+        return productoService.guardarProducto(producto);
+    }
+
+  /*  @GetMapping("/testv1/{precio}/{nombre}")
+    public ResponseEntity<String> getTestv1(@PathVariable Long id, @PathVariable double precio) {
+        if (id == null || id == 0) {
+            throw new BadRequestException("El id no puede ser vacio");
+        }
+        String result = this.productoService.getAllProductoCustomv1((id));
+
+        return ResponseEntity.ok().body(result);
+    }
+*/
 }
